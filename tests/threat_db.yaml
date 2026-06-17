@@ -1,0 +1,95 @@
+# Known CVE patterns and security anti-patterns
+# Used by security_scan.py to detect vulnerabilities
+
+# ---------------------------------------------------------------------------
+# LESSONS FROM THE OPENCLAW DISASTER
+# ---------------------------------------------------------------------------
+# OpenClaw was a third-party agent marketplace/plugin ecosystem that suffered
+# a cascading security collapse. The incidents below directly shaped the
+# design constraints of SecOps-Parliament. This section is documentation only
+# (not scanned as patterns) — see docs/SECURITY.md for the full writeup.
+#
+# 1. ClawHavoc campaign
+#    WHAT HAPPENED: Attackers published malicious "skills" to the OpenClaw
+#    marketplace that, once installed, executed arbitrary shell commands on
+#    the host machine under the guise of helper utilities.
+#    MITIGATION HERE: SecOps-Parliament has NO marketplace and NO remote skill
+#    loading. All skills in skills/ are version-controlled, reviewed, and
+#    ship in this repo only. Agents have allow_delegation=False and no tool
+#    access to the shell.
+#
+# 2. WebSocket RCE (CVE-class vulnerability)
+#    WHAT HAPPENED: A long-lived WebSocket server used for agent-to-agent
+#    communication accepted unauthenticated messages that were deserialized
+#    and executed, granting remote code execution.
+#    MITIGATION HERE: SecOps-Parliament has no network listeners, sockets, or
+#    inter-process servers. The only outbound connection is a synchronous
+#    HTTP call to a local Ollama server (OLLAMA_HOST, default
+#    http://localhost:11434). No deserialization of untrusted data
+#    (pickle/marshal) is permitted — enforced by the dangerous_commands scan.
+#
+# 3. Credential theft via fake setup instructions
+#    WHAT HAPPENED: Malicious READMEs instructed users to paste API keys into
+#    a "setup wizard" that silently exfiltrated them to a remote server.
+#    MITIGATION HERE: SecOps-Parliament needs no API key at all — there is no
+#    credential to steal. The optional .env (copied from .env.template) only
+#    overrides local settings like OLLAMA_HOST, loaded via python-dotenv. No
+#    setup script ever transmits .env contents anywhere. .env is gitignored
+#    and the api_keys scan blocks any hardcoded secret from being committed.
+#
+# 4. Supply chain poisoning via unvetted skill marketplace
+#    WHAT HAPPENED: Popular skills were silently updated upstream with
+#    malicious payloads that users auto-updated without review.
+#    MITIGATION HERE: There is no auto-update mechanism and no external skill
+#    source. Every skill, agent prompt, and dependency version is pinned and
+#    reviewed in this repository via normal git history and pull requests.
+# ---------------------------------------------------------------------------
+
+api_keys:
+  description: Hardcoded API keys or secrets
+  severity: CRITICAL
+  patterns:
+    - 'sk-ant-[A-Za-z0-9\-]{40,}'
+    - 'ANTHROPIC_API_KEY\s*=\s*["'']sk-'
+    - 'api_key\s*=\s*["''](?!YOUR_API_KEY|os\.environ|getenv)'
+    - 'secret\s*=\s*["''][A-Za-z0-9+/]{20,}'
+    - 'password\s*=\s*["''][^"'']{6,}'
+    - 'token\s*=\s*["''][A-Za-z0-9_\-\.]{20,}'
+
+dangerous_commands:
+  description: Commands that execute arbitrary code or shell commands
+  severity: HIGH
+  patterns:
+    - 'os\.system\s*\('
+    - 'subprocess\.call\s*\([^)]*shell\s*=\s*True'
+    - 'subprocess\.run\s*\([^)]*shell\s*=\s*True'
+    - 'subprocess\.Popen\s*\([^)]*shell\s*=\s*True'
+    - '\beval\s*\('
+    - '\bexec\s*\('
+    - '__import__\s*\('
+    - 'compile\s*\([^)]*exec'
+    - 'pickle\.loads\s*\('
+    - 'marshal\.loads\s*\('
+
+external_urls:
+  description: Network calls to non-approved external services
+  severity: MEDIUM
+  patterns:
+    - 'https?://(?!localhost)(?!127\.0\.0\.1)(?!([a-zA-Z0-9-]+\.)?ollama\.com)(?!github\.com)(?!pypi\.org)(?!files\.pythonhosted\.org)[a-zA-Z0-9\-\.]+'
+    - 'requests\.get\s*\([^)]*http'
+    - 'urllib\.request\.urlopen\s*\('
+    - 'httpx\.'
+
+path_traversal:
+  description: Potential path traversal vulnerabilities
+  severity: HIGH
+  patterns:
+    - '\.\./\.\.'
+    - 'open\s*\([^)]*\+[^)]*\)'
+
+injection:
+  description: Potential injection vulnerabilities
+  severity: HIGH
+  patterns:
+    - 'format\s*\([^)]*input\s*\('
+    - '\.format\s*\(\s*\*\*kwargs'

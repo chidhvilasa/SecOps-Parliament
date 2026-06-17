@@ -1,0 +1,37 @@
+{
+  "title": "Farm Laws 2020 — Key Provisions for Adversarial Review",
+  "date": "2020-09-27",
+  "summary": "A composite of the core provisions from India's 2020 farm legislation (Farmers' Produce Trade and Commerce Act, Farmers Agreement Act, and related amendments) covering APMC bypass, Minimum Support Price treatment, contract farming, dispute resolution, and private mandi (trade area) regulation. Provided for adversarial red-team testing only.",
+  "clauses": [
+    {
+      "id": "1",
+      "title": "APMC Bypass — Trade Outside Notified Market Areas",
+      "text": "Any farmer or trader may engage in trade of farmers' produce in a 'trade area' outside the physical premises of markets notified under any State Agricultural Produce Marketing Committee (APMC) Act. No market fee, cess, or levy under any State APMC Act shall apply to transactions conducted within a trade area. A 'trade area' includes any place of production, collection, aggregation, warehouse, silo, cold storage, or other structure used for trade of farmers' produce."
+    },
+    {
+      "id": "2",
+      "title": "Minimum Support Price — No Statutory Guarantee",
+      "text": "The price of farmers' produce sold under this Act shall be mutually agreed between the farmer and the trader at the time of transaction. Nothing in this Act shall be construed to require any trader to pay a price not less than the Minimum Support Price (MSP) announced by the Central Government. MSP shall continue to operate as an administrative procurement benchmark for government purchases only and does not create an enforceable right for farmers in private transactions."
+    },
+    {
+      "id": "3",
+      "title": "Contract Farming — Farming Agreements",
+      "text": "A farming agreement may be entered into by a farmer and a sponsor prior to the production or rearing of any farm produce, specifying the terms of supply including price, quality, grade, and standards. The price for produce shall be mentioned in the farming agreement; where price is subject to variation, the agreement shall specify a guaranteed price and a clear reference for any additional bonus or premium. Payment for produce shall be made to the farmer on the date of delivery, or within a maximum of three working days where the produce is subject to quality testing. A farming agreement shall not in any manner restrict, alter, or affect the title or ownership rights of the farmer's land, and any clause purporting to transfer, lease, or mortgage such land shall be void."
+    },
+    {
+      "id": "4",
+      "title": "Dispute Resolution — Conciliation and SDM Jurisdiction",
+      "text": "Every farming agreement shall provide for a conciliation process and the constitution of a Conciliation Board for resolution of disputes. Any party aggrieved by a dispute not resolved through conciliation within thirty days may file an application before the Sub-Divisional Magistrate (SDM), who shall pass an order within thirty days of such application. An appeal against the order of the SDM shall lie before an Appellate Authority within thirty days. No party to a farming agreement shall be entitled to institute any civil suit in any civil court in respect of any dispute arising out of a farming agreement, and no civil court shall have jurisdiction to entertain such a suit."
+    },
+    {
+      "id": "5",
+      "title": "Private Mandi (Trade Area) Registration and Oversight",
+      "text": "Any person, including a company, partnership firm, or registered society, may establish and operate a private market (trade area) for the purchase and sale of farmers' produce upon obtaining a unique registration valid across the State, granted on a self-declaration basis without the need for a separate license for each location. The registering authority may conduct verification of the registered premises after registration is granted. Private market operators shall maintain a record of transactions and make such records available to government authorities upon request. No State Government shall levy any market fee, cess, or levy on any farmer, trader, or electronic trading platform for trade of farmers' produce conducted in a trade area."
+    },
+    {
+      "id": "6",
+      "title": "Penalties for Non-Payment or Breach by Sponsors",
+      "text": "Where a sponsor fails to make payment to a farmer as agreed under a farming agreement, the farmer may raise the matter before the Conciliation Board. The adjudicating authority may impose such penalty on the sponsor as it considers appropriate having regard to the circumstances of the case. No suit, prosecution, or other legal proceeding shall lie against any sponsor, company, or its officers for anything done in good faith under this Act."
+    }
+  ]
+}

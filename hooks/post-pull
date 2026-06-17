@@ -1,0 +1,16 @@
+#!/bin/bash
+# Post-pull hook: installs dependencies after pulling new changes.
+# Install: copy to .git/hooks/post-merge and chmod +x
+
+set -e
+
+echo "Installing/updating dependencies..."
+pip install -r requirements.txt -q
+
+echo "Checking Ollama setup..."
+if [ ! -f .env ]; then
+    echo "NOTE: .env not found (optional). Copy .env.template to .env to override defaults."
+fi
+echo "Make sure 'ollama serve' is running and 'ollama pull llama3' has been run."
+
+echo "Post-pull setup complete."

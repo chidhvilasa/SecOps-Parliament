@@ -1,0 +1,21 @@
+#!/bin/bash
+# Pre-commit hook: runs security scan and tests before allowing a commit.
+# Install: copy to .git/hooks/pre-commit and chmod +x
+
+set -e
+
+echo "Running security scan..."
+python tests/security_scan.py
+if [ $? -ne 0 ]; then
+    echo "COMMIT BLOCKED: Security scan failed. Fix issues before committing."
+    exit 1
+fi
+
+echo "Running unit tests..."
+pytest tests/ -x -q
+if [ $? -ne 0 ]; then
+    echo "COMMIT BLOCKED: Tests failed. Fix failures before committing."
+    exit 1
+fi
+
+echo "All checks passed."

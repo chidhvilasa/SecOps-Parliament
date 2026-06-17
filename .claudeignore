@@ -1,0 +1,13 @@
+node_modules/
+venv/
+__pycache__/
+.pytest_cache/
+.git/
+dist/
+build/
+coverage/
+examples/output/
+*.log
+*.tmp
+.cache/
+.env

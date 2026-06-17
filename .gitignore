@@ -1,0 +1,42 @@
+# Environment & secrets - NEVER commit
+.env
+*.key
+*.pem
+config/local.json
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+*.xml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Output (keep examples/output/ dir but not generated files)
+examples/output/*.json
+examples/output/*.txt
+!examples/output/.gitkeep
